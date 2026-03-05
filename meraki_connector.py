@@ -174,4 +174,4 @@ def get_events(start_time, created_after, limit=500):
 def check_if_time_is_over(start_time, interval_minutes, max_exec_minutes):
     max_minutes = min(interval_minutes, max_exec_minutes)
     max_time = max_minutes * 60 - 30 if max_minutes > 1 else 50
-    return (time.time() - start_time) > max_time
+    return (time.time() - start_time) > max_time 

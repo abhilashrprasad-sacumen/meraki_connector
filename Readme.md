@@ -46,7 +46,7 @@ When the API renames `eventType` → `event_type`, CARE:
 3. Diffs v1 vs v2 — finds `eventType` removed, `event_type` added
 4. Finds `event.get('eventType')` in `parse_event()`
 5. Patches it to `event.get('event_type')`
-6. Raises a PR on this repo
+6. Raises a PR on this repo.
 
 ---
 
