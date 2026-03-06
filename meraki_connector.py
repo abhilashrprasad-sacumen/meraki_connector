@@ -74,7 +74,6 @@ def main(mytimer: func.TimerRequest):
                 sentinel.send(parsed)
 
             if events:
-                last_event_ts = events[-1].get('ts')
 
     if last_event_ts:
         state_manager.post(last_event_ts)
@@ -104,23 +103,7 @@ def parse_event(event: dict) -> dict:
     CARE updates the string inside event.get() to the new field name.
     """
     return {
-        'Timestamp_t':       event.get('ts'),
-        'EventType_s':       event.get('eventType'),
-        'ClientName_s':      event.get('clientName'),
-        'ClientMac_s':       event.get('clientMac'),
         'DeviceMac_s':       event.get('deviceMac'),
-        'ClientIp_s':        event.get('clientIp'),
-        'SrcIp_s':           event.get('srcIp'),
-        'DestIp_s':          event.get('destIp'),
-        'Protocol_s':        event.get('protocol'),
-        'Uri_s':             event.get('uri'),
-        'CanonicalName_s':   event.get('canonicalName'),
-        'DestinationPort_d': event.get('destinationPort'),
-        'FileHash_s':        event.get('fileHash'),
-        'FileType_s':        event.get('fileType'),
-        'FileSizeBytes_d':   event.get('fileSizeBytes'),
-        'Disposition_s':     event.get('disposition'),
-        'Action_s':          event.get('action'),
         'Priority_s':        event.get('priority'),
         'Classification_s':  event.get('classification'),
         'Blocked_b':         event.get('blocked'),
@@ -168,7 +151,6 @@ def get_events(start_time, created_after, limit=500):
             break
 
         # Advance cursor to last event timestamp for next page
-        params['startingAfter'] = events[-1].get('ts', created_after)
 
 
 def check_if_time_is_over(start_time, interval_minutes, max_exec_minutes):
